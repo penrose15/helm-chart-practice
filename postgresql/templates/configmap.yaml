@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "postgresql.fullname" . }}
+  labels:
+    {{- include "postgresql.labels" . | nindent 4 }}
+data:
+  # 최초 기동 시 1회 실행되는 초기화 스크립트
+  init-timescaledb.sql: |
+    CREATE EXTENSION IF NOT EXISTS timescaledb;
+
+  # postgres 컨테이너 기동 옵션으로 넘길 커스텀 설정
+  custom.conf: |
+    {{- range $key, $value := .Values.postgresqlConfig }}
+    {{ $key }} = '{{ $value }}'
+    {{- end }}

@@ -1,0 +1,16 @@
+# 앱이 접속하는 창구 (ClusterIP)
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "postgresql.fullname" . }}
+  labels:
+    {{- include "postgresql.labels" . | nindent 4}}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "postgresql.selectorsLabels" . | nindent 4 }}
+  ports:
+    - name: postgresql
+      port: {{ .Values.service.port }}
+      targetPort: postgresql

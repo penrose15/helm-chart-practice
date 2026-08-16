@@ -1,0 +1,30 @@
+
+image:
+  repository: timescale/timescaledb
+  tag: "2.15.2-pg16"
+  pullPolicy: IfNotPresent
+
+auth:
+  username: user1
+  password: "password1!"
+  database: test_db
+
+service:
+  port: 5432
+
+persistence:
+  size: 20Gi
+  storageClassName: ""
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 2Gi
+
+postgresqlConfig:
+  shard_buffers: "512MB"
+  max_connections: "100"
+  shared_preload_libraries: "timescaledb"
